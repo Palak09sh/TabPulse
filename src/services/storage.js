@@ -1,7 +1,7 @@
 // THE single storage layer for the whole project.
 //
-// - All persistence goes through chrome.storage.local. Never use
-//   localStorage/sessionStorage, and never create another storage module.
+// - All persistence goes through chrome.storage.local. Never use the web
+//   Storage APIs (local/session), and never create another storage module.
 // - The background worker keeps no durable state in memory, so anything
 //   that must survive a worker restart lives here.
 // - Persisted session record shape (see CLAUDE.md):

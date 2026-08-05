@@ -61,7 +61,10 @@ export function initIdleDetection(handlers = {}) {
   })
 
   // Seed current state in case the worker restarted while idle/locked.
-  chrome.idle.queryState(DETECTION_INTERVAL_SECONDS).then((state) => {
+  // Returning the promise lets background init await the seed, so
+  // sessionManager.bootstrap() consults the REAL engagement state and never
+  // starts tracking a session the user isn't actually looking at.
+  return chrome.idle.queryState(DETECTION_INTERVAL_SECONDS).then((state) => {
     idleState = state
     evaluate()
   })
