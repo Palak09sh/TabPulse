@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "TabPulse",
+  "version": "0.1.0",
+  "description": "Tracks time spent per domain, with idle/focus detection and local-only storage.",
+  "permissions": ["tabs", "storage", "idle", "alarms"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "TabPulse",
+    "default_popup": "src/popup/index.html"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
